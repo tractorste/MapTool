@@ -46,6 +46,7 @@ npm update
 - **Drawing Tools**: Create and edit polygons, lines, and points.
 - **Data Management**: Label features, assign categories, and export/import GeoJSON data.
 - **Suggestions**: Review features found automatically (e.g. from LiDAR) and accept, edit or reject them.
+- **LiDAR**: lay a laser survey of the ground over the satellite picture, with an opacity slider.
 - **Layer Control**: Toggle visibility of different map layers.
 - **Land**: acres, owners and land value for fields and woods.
 - **Render Map**: printable maps (A4 / A3, PNG or PDF) with owner colours and a legend.
@@ -91,6 +92,28 @@ Suggestions file format: a FeatureCollection whose features have properties
 `suggestion_id` (stable id), `type` (a type id), `confidence` (0-1), `detector`, `reason`
 (shown to the reviewer) and optionally `name`, `height`, `width`, `surface` (copied onto
 the accepted feature).
+
+## LiDAR overlay
+
+The mountain button on the left lays LiDAR (a laser survey of the ground, by the Environment Agency) over the
+base map and under everything you've drawn. **Load LiDAR file** reads the farm project's
+`data/lidar_layer.json`; the browser keeps it, so it only has to be loaded again when there's a newer one. Then:
+
+- **Show over the map** turns it on and off, and **Opacity** fades it into the satellite picture.
+- **Ground** is the bare land lit from the north-west (banks, ditches, tracks); **Ground with buildings, trees and
+  hedges** has those on it too; **Height colours** is coloured from low to high.
+- **Old position** shows it where the farm game had it before its placing was put right, to compare.
+
+Line it up by things on the ground: road edges, banks, tracks. Roofs and tree tops lean away from the camera in satellite
+pictures, so they can be a metre or two out when everything is right.
+
+To make the file again (after the LiDAR or the mapped area changes), in the farm project:
+
+    python data_tools/lidar_layer.py
+
+Nothing about it is built into this tool or the server. File format: `kind: "lidar-layer"`, `bounds` (`lon_min`, `lon_max`,
+`lat_min`, `lat_max`), optionally `uncorrected` (the same) and `attribution`, and `pictures`: a list of `id`, `name` and `image`
+(a data URL; north at the top, filling the bounds).
 
 ## Land: acres, value and owners
 

@@ -507,3 +507,20 @@
   padding: 2px;
   cursor: pointer;
 }
+
+/* LiDAR overlay */
+.lidar-menu {
+  min-width: 250px;
+}
+
+.lidar-opacity {
+  display: block;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+
+.lidar-opacity input {
+  display: block;
+  width: 100%;
+  accent-color: var(--secondary-color);
+}

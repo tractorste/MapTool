@@ -8,6 +8,7 @@ import MapRendererModal from './MapRenderer';
 import { drawStyles } from './drawStyles';
 import { FEATURE_GROUPS, FEATURE_TYPES, fitsGeometry } from './featureTypes';
 import SuggestionsPanel from './Suggestions';
+import LidarLayer from './LidarLayer';
 import { acresOf, formatAcres, formatMoney, isLandType, landValue, ownersOf, withOwnerColors } from './land';
 import './MapRenderer.css';
 import './App.css';
@@ -82,6 +83,7 @@ function App() {
   const [activeBaseMap, setActiveBaseMap] = useState('esri');
   const [showBasePicker, setShowBasePicker] = useState(false);
   const [showLayerToggle, setShowLayerToggle] = useState(false);
+  const [showLidarMenu, setShowLidarMenu] = useState(false);
   
   const [drawMode, setDrawMode] = useState('simple_select');
   const [selectedFeature, setSelectedFeature] = useState(null);
@@ -540,7 +542,7 @@ function App() {
           <div className="panel-section">
             <button 
               className={`control-btn ${showBasePicker ? 'active' : ''}`}
-              onClick={() => { setShowBasePicker(!showBasePicker); setShowLayerToggle(false); }}
+              onClick={() => { setShowBasePicker(!showBasePicker); setShowLayerToggle(false); setShowLidarMenu(false); }}
               title="Base Map"
             >
               <Layers size={20} />
@@ -568,11 +570,17 @@ function App() {
             )}
           </div>
 
+          <LidarLayer
+            map={map}
+            open={showLidarMenu}
+            onToggle={() => { setShowLidarMenu(!showLidarMenu); setShowBasePicker(false); setShowLayerToggle(false); }}
+          />
+
           {/* Phase 4: Layers Visibility Toggle */}
           <div className="panel-section">
             <button 
               className={`control-btn ${showLayerToggle ? 'active' : ''}`}
-              onClick={() => { setShowLayerToggle(!showLayerToggle); setShowBasePicker(false); }}
+              onClick={() => { setShowLayerToggle(!showLayerToggle); setShowBasePicker(false); setShowLidarMenu(false); }}
               title="Visibility Layers"
             >
               <Eye size={20} />

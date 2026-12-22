@@ -128,6 +128,18 @@ These are saved on each feature as `owner` and `price_per_acre`; owner colours a
 the top level of the map file as `owner_colors` (`{ "Owner": "#rrggbb" }`). The eye menu has
 **Show acres on field labels** for the satellite map.
 
+## In the game
+
+Some features say more about how the farm game should build them. Select one and the properties panel shows an **In the game** box with the choices for its type (the list is `src/gameProperties.js`):
+
+- **House**: walls (brick, cobble stones, rough stone), what the upstairs and gables are faced with (white or cream render, hung tiles) and the roof (dark tiles or red pantiles).
+- **Road / Track**: tarmac all across, or grass down the middle with two wheel tracks.
+- **Footpath**: a raised pavement with kerbs beside a lane. Where it ends, away from the main road, the village ends.
+- **Other** drawn as a line: a bike jump, kicker or landing, with its height and width.
+- **Wood**: how many metres the trees have grown since the LiDAR survey.
+
+Leaving a choice on its first option saves nothing, and the game does what it always did.
+
 ## Render Map
 
 Down the left of the render preview:

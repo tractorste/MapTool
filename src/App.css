@@ -524,3 +524,34 @@
   width: 100%;
   accent-color: var(--secondary-color);
 }
+
+/* What the farm game reads from a feature (gameProperties.js) */
+.game-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(41, 128, 185, 0.06);
+  border: 1px solid rgba(41, 128, 185, 0.2);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.game-details .form-group {
+  margin-bottom: 0;
+}
+
+.game-details-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #2c6e9b;
+}
+
+/* A tick box in a form row keeps its own size (the rule for text inputs stretched it) */
+.form-group .checkbox-label input {
+  width: 18px;
+  flex: none;
+  padding: 0;
+}

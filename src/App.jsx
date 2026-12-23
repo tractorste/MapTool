@@ -10,6 +10,7 @@ import { FEATURE_GROUPS, FEATURE_TYPES, fitsGeometry } from './featureTypes';
 import SuggestionsPanel from './Suggestions';
 import LidarLayer from './LidarLayer';
 import { acresOf, formatAcres, formatMoney, isLandType, landValue, ownersOf, withOwnerColors } from './land';
+import { gamePropertiesFor } from './gameProperties';
 import './MapRenderer.css';
 import './App.css';
 
@@ -496,6 +497,53 @@ function App() {
     );
   };
 
+  // What the farm game reads from this feature (gameProperties.js)
+  const gameDetails = (sel) => {
+    const fields = gamePropertiesFor(sel.properties.type, sel.properties);
+    if (!fields.length) return null;
+    return (
+      <div className="game-details">
+        <div className="game-details-title">In the game</div>
+        {fields.map(g => (
+          <div key={g.key} className={`form-group${g.kind === 'check' ? ' checkbox-group' : ''}`}>
+            {g.kind === 'check' ? (
+              <label className="checkbox-label">
+                <input
+                  type="checkbox"
+                  checked={sel.properties[g.key] === true}
+                  onChange={(e) => handlePropertyChange(g.key, e.target.checked ? true : undefined)}
+                />
+                {g.label}
+              </label>
+            ) : (
+              <>
+                <label>{g.label}</label>
+                {g.kind === 'select' ? (
+                  <select
+                    value={sel.properties[g.key] ?? ''}
+                    onChange={(e) => handlePropertyChange(g.key, e.target.value === '' ? undefined : e.target.value)}
+                  >
+                    {g.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                ) : (
+                  <input
+                    type="number"
+                    min={g.min}
+                    step={g.step}
+                    value={sel.properties[g.key] ?? ''}
+                    placeholder={g.placeholder}
+                    onChange={(e) => handlePropertyChange(g.key, e.target.value === '' ? undefined : Number(e.target.value))}
+                  />
+                )}
+              </>
+            )}
+            {g.help && <p className="help-text">{g.help}</p>}
+          </div>
+        ))}
+      </div>
+    );
+  };
+
   const typeOptions = (geometryType, current) => FEATURE_GROUPS.map(g => {
     const types = FEATURE_TYPES.filter(t => t.group === g && t.id !== 'unassigned' &&
       (t.id === current || fitsGeometry(t, geometryType)));
@@ -692,6 +740,7 @@ function App() {
               </div>
               
               {isLandType(selectedFeature.properties.type) && landDetails(selectedFeature)}
+              {gameDetails(selectedFeature)}
 
               <div className="form-group checkbox-group">
                 <label className="checkbox-label">
